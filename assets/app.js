@@ -1,0 +1,230 @@
+"use strict";
+const $ = (s, el) => (el || document).querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem("learn-japanese-" + k)) ?? d; } catch { return d; } },
+  set(k, v) { localStorage.setItem("learn-japanese-" + k, JSON.stringify(v)); }
+};
+function speak(text) {
+  if (!("speechSynthesis" in window)) { alert("Speech is not supported in this browser."); return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "ja-JP"; u.rate = 0.85;
+  const voice = speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith("ja"));
+  if (voice) u.voice = voice;
+  speechSynthesis.speak(u);
+}
+function touchStreak() {
+  const today = new Date().toISOString().slice(0, 10);
+  const days = store.get("study-days", []);
+  if (!days.includes(today)) { days.push(today); store.set("study-days", days); }
+  let streak = 0; const d = new Date();
+  while (days.includes(d.toISOString().slice(0, 10))) { streak++; d.setDate(d.getDate() - 1); }
+  return streak;
+}
+const HIRAGANA = "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん";
+const KATAKANA = "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン";
+const SOUNDS = "a i u e o ka ki ku ke ko sa shi su se so ta chi tsu te to na ni nu ne no ha hi fu he ho ma mi mu me mo ya yu yo ra ri ru re ro wa wo n".split(" ");
+
+let DATA = null;
+const allPhrases = () => DATA.lessons.flatMap(l => l.phrases.map(p => ({...p, lesson: l.title})));
+const deck = () => [...DATA.vocab, ...store.get("custom-words", [])];
+
+function renderStats() {
+  const done = store.get("lessons-done", []);
+  const known = Object.values(store.get("card-ratings", {})).filter(v => v === "know").length;
+  $("#stats").innerHTML =
+    `<span class="stat">📚 ${done.length}/${DATA.lessons.length} lessons</span>` +
+    `<span class="stat">🃏 ${known} words known</span>` +
+    `<span class="stat">🔥 ${touchStreak()}-day streak</span>`;
+}
+function phraseHTML(p) {
+  return `<div class="phrase"><button class="speak" data-speak="${esc(p.jp)}" aria-label="Listen">🔊</button>
+    <div><div class="jp" lang="ja">${esc(p.jp)}</div>
+    <div class="romaji">${esc(p.romaji)}</div>
+    <div class="en">${esc(p.en)}</div><div class="yue">${esc(p.yue)}</div></div></div>`;
+}
+function renderLessons() {
+  const done = store.get("lessons-done", []);
+  $("#lessons").innerHTML = DATA.lessons.map(l => `
+    <article class="lesson">
+      <h3>${l.icon} ${esc(l.title)} <span class="muted">${esc(l.subtitle)}</span>
+      ${done.includes(l.id) ? '<span class="done">✓ done</span>' : ""}</h3>
+      <p class="muted">${esc(l.intro)}</p>
+      ${l.phrases.map(phraseHTML).join("")}
+      <button class="btn" data-complete="${l.id}" ${done.includes(l.id) ? "disabled" : ""}>
+        ${done.includes(l.id) ? "Lesson complete ✓" : "Mark lesson complete 完成"}</button>
+    </article>`).join("");
+  $("#signs").innerHTML = DATA.signs.map(s => `
+    <div class="sign"><div class="kanji" lang="ja">${esc(s.kanji)}</div>
+    <div class="romaji">${esc(s.reading)}</div><div>${esc(s.en)}</div>
+    <div class="yue muted">${esc(s.yue)}</div>
+    <button class="speak" data-speak="${esc(s.kanji)}" aria-label="Listen">🔊</button></div>`).join("");
+}
+function renderKana() {
+  const build = chars => [...chars].map((c, i) =>
+    `<div class="kana" data-kana="${c}" role="button" tabindex="0"><span lang="ja">${c}</span><small>${SOUNDS[i]}</small></div>`).join("");
+  $("#hiragana").innerHTML = build(HIRAGANA);
+  $("#katakana").innerHTML = build(KATAKANA);
+}
+/* Flashcards */
+let currentCard = null, flipped = false;
+function pickCard() {
+  const ratings = store.get("card-ratings", {});
+  const pool = deck().flatMap(w => ratings[w.jp] === "know" ? [w] : [w, w, w]);
+  currentCard = pool[Math.floor(Math.random() * pool.length)];
+  flipped = false; renderCard();
+}
+function renderCard() {
+  if (!currentCard) return;
+  $("#flashcard").innerHTML = `<div class="card" id="fc">
+    <div class="front" lang="ja">${esc(currentCard.jp)}</div>
+    ${flipped ? `<div class="romaji">${esc(currentCard.romaji)}</div>
+      <div class="back">${esc(currentCard.en)}</div>
+      <div class="muted">${esc(currentCard.yue || "")}</div>`
+      : `<div class="muted">Tap to flip 撳嚟睇答案</div>`}
+    </div>`;
+  $("#fc").addEventListener("click", () => { flipped = !flipped; renderCard(); });
+  const ratings = store.get("card-ratings", {});
+  const known = deck().filter(w => ratings[w.jp] === "know").length;
+  $("#deckInfo").textContent = `Deck: ${deck().length} words · ${known} known · ${deck().length - known} still learning`;
+}
+function rate(v) {
+  const ratings = store.get("card-ratings", {});
+  ratings[currentCard.jp] = v; store.set("card-ratings", ratings);
+  touchStreak(); renderStats(); pickCard();
+}
+function renderCustom() {
+  const words = store.get("custom-words", []);
+  $("#customWords").innerHTML = words.length
+    ? "<h4>Your words 你嘅生字</h4>" + words.map((w, i) =>
+      `<div class="phrase"><button class="speak" data-speak="${esc(w.jp)}">🔊</button>
+       <div><span class="jp" lang="ja">${esc(w.jp)}</span> <span class="romaji">${esc(w.romaji)}</span>
+       — ${esc(w.en)} <button class="btn warn" data-del="${i}">Delete</button></div></div>`).join("")
+    : "";
+}
+/* Quizzes */
+const shuffle = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]);
+let quiz = null;
+function makeQuiz(kind) {
+  let qs = [];
+  if (kind === "vocab") {
+    qs = shuffle(DATA.vocab).slice(0, 10).map(w => ({
+      q: w.jp, sub: w.romaji, answer: w.en,
+      choices: shuffle([w.en, ...shuffle(DATA.vocab.filter(x => x.en !== w.en)).slice(0, 3).map(x => x.en)])
+    }));
+  } else if (kind === "kana") {
+    const idx = shuffle([...HIRAGANA].map((c, i) => i)).slice(0, 10);
+    qs = idx.map(i => ({
+      q: HIRAGANA[i] + " / " + KATAKANA[i], sub: "How is this read?", answer: SOUNDS[i],
+      choices: shuffle([SOUNDS[i], ...shuffle(SOUNDS.filter((s, j) => j !== i)).slice(0, 3)])
+    }));
+  } else {
+    const phrases = allPhrases();
+    qs = shuffle(phrases).slice(0, 10).map(p => ({
+      q: p.jp, sub: p.romaji, answer: p.en,
+      choices: shuffle([p.en, ...shuffle(phrases.filter(x => x.en !== p.en)).slice(0, 3).map(x => x.en)])
+    }));
+  }
+  quiz = { kind, qs, i: 0, score: 0 };
+  renderQuiz();
+}
+function renderQuiz() {
+  const el = $("#quiz");
+  if (!quiz) { el.innerHTML = ""; return; }
+  if (quiz.i >= quiz.qs.length) {
+    const scores = store.get("quiz-scores", {});
+    const best = Math.max(scores[quiz.kind] || 0, quiz.score);
+    scores[quiz.kind] = best; store.set("quiz-scores", scores);
+    touchStreak(); renderStats(); renderScores();
+    el.innerHTML = `<div class="quiz-q"><div class="q">🎉 ${quiz.score} / ${quiz.qs.length}</div>
+      <p>${quiz.score >= 8 ? "すごい！ Excellent!" : quiz.score >= 5 ? "いいね！ Good going — review the flashcards and retry." : "頑張って！ Keep going — flashcards will help."}</p>
+      <button class="btn" id="quizAgain">Try again</button></div>`;
+    $("#quizAgain").addEventListener("click", () => makeQuiz(quiz.kind));
+    return;
+  }
+  const q = quiz.qs[quiz.i];
+  el.innerHTML = `<div class="quiz-q">
+    <div class="muted">Question ${quiz.i + 1} / ${quiz.qs.length} · Score ${quiz.score}</div>
+    <div class="q" lang="ja">${esc(q.q)}</div><div class="romaji">${esc(q.sub)}</div>
+    <div class="choices">${q.choices.map(c =>
+      `<button class="choice" data-choice="${esc(c)}">${esc(c)}</button>`).join("")}</div>
+    <p id="quizFeedback"></p></div>`;
+  el.querySelectorAll(".choice").forEach(btn => btn.addEventListener("click", () => {
+    const ok = btn.dataset.choice === q.answer;
+    if (ok) quiz.score++;
+    el.querySelectorAll(".choice").forEach(b => {
+      b.disabled = true;
+      if (b.dataset.choice === q.answer) b.classList.add("correct");
+      else if (b === btn) b.classList.add("wrong");
+    });
+    $("#quizFeedback").innerHTML = (ok ? "✓ Correct! " : "✗ Answer: " + esc(q.answer) + " ") +
+      `<button class="btn" id="quizNext">Next →</button>`;
+    $("#quizNext").addEventListener("click", () => { quiz.i++; renderQuiz(); });
+  }));
+}
+function renderScores() {
+  const s = store.get("quiz-scores", {});
+  const label = { vocab: "Vocabulary", kana: "Kana", phrase: "Phrases" };
+  const parts = Object.keys(label).filter(k => s[k] != null).map(k => `${label[k]} best: ${s[k]}/10`);
+  $("#quizScores").textContent = parts.length ? parts.join(" · ") : "No quiz scores yet — pick one above.";
+}
+function renderPhrasebook(filter) {
+  const f = (filter || "").toLowerCase();
+  const rows = allPhrases().filter(p => !f ||
+    [p.jp, p.romaji, p.en, p.yue, p.lesson].join(" ").toLowerCase().includes(f));
+  $("#phraseResults").innerHTML = rows.length
+    ? rows.map(p => phraseHTML(p) + `<div class="muted" style="margin:-.3rem 0 .4rem 2.9rem">${esc(p.lesson)}</div>`).join("")
+    : `<p class="muted">No phrases match “${esc(filter)}”.</p>`;
+}
+async function init() {
+  try {
+    DATA = await (await fetch("data/content.json")).json();
+  } catch (e) {
+    document.querySelector("main").innerHTML =
+      "<p>Could not load data/content.json. If you opened this file directly, serve it over HTTP instead: <code>python3 -m http.server</code></p>";
+    return;
+  }
+  renderStats(); renderLessons(); renderKana(); pickCard(); renderCustom(); renderScores(); renderPhrasebook("");
+  $("#romajiToggle").addEventListener("change", e =>
+    document.body.classList.toggle("hide-romaji", !e.target.checked));
+  $("#tabs").addEventListener("click", e => {
+    const btn = e.target.closest("[data-tab]"); if (!btn) return;
+    document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("active", b === btn));
+    document.querySelectorAll(".tab").forEach(t =>
+      t.classList.toggle("active", t.id === "tab-" + btn.dataset.tab));
+  });
+  document.body.addEventListener("click", e => {
+    const sp = e.target.closest("[data-speak]");
+    if (sp) { speak(sp.dataset.speak); return; }
+    const done = e.target.closest("[data-complete]");
+    if (done) {
+      const list = store.get("lessons-done", []);
+      if (!list.includes(done.dataset.complete)) list.push(done.dataset.complete);
+      store.set("lessons-done", list); touchStreak(); renderLessons(); renderStats(); return;
+    }
+    const kana = e.target.closest("[data-kana]");
+    if (kana) { kana.classList.toggle("revealed"); speak(kana.dataset.kana); return; }
+    const del = e.target.closest("[data-del]");
+    if (del) {
+      const words = store.get("custom-words", []);
+      words.splice(Number(del.dataset.del), 1);
+      store.set("custom-words", words); renderCustom(); pickCard();
+    }
+  });
+  $("#btnKnow").addEventListener("click", () => rate("know"));
+  $("#btnLearning").addEventListener("click", () => rate("learning"));
+  $("#addWord").addEventListener("submit", e => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const words = store.get("custom-words", []);
+    words.push({ jp: fd.get("jp").trim(), romaji: fd.get("romaji").trim(), en: fd.get("en").trim(), yue: "" });
+    store.set("custom-words", words); e.target.reset(); renderCustom(); pickCard();
+  });
+  $("#quizPicker").addEventListener("click", e => {
+    const btn = e.target.closest("[data-quiz]");
+    if (btn) makeQuiz(btn.dataset.quiz);
+  });
+  $("#search").addEventListener("input", e => renderPhrasebook(e.target.value));
+}
+init();

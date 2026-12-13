@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn Japanese — Anime &amp; Japan Travel</title>
+<meta name="description" content="Japanese lessons for a Hong Kong anime fan who travels to Japan: greetings, stations, food, gashapon shopping, hotel phrases and anime lines, with flashcards and quizzes.">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <p class="kicker">🇯🇵 日本語を勉強しましょう</p>
+    <h1>Learn Japanese</h1>
+    <p class="sub">For anime, gashapon hunts and Japan trips — short lessons, real phrases, Cantonese notes. 慢慢嚟，一步一步。</p>
+    <div class="stats" id="stats"></div>
+    <label class="toggle"><input type="checkbox" id="romajiToggle" checked> Show romaji 羅馬字</label>
+  </div>
+</header>
+<nav class="tabs" id="tabs">
+  <button data-tab="lessons" class="active">Lessons 課程</button>
+  <button data-tab="kana">Kana 假名</button>
+  <button data-tab="cards">Flashcards 生字卡</button>
+  <button data-tab="quiz">Quizzes 測驗</button>
+  <button data-tab="phrasebook">Phrasebook 搜尋</button>
+</nav>
+<main>
+  <section id="tab-lessons" class="tab active">
+    <div id="lessons"></div>
+    <h2 class="section-title">🪧 Signs you can already read</h2>
+    <p class="muted">Your Chinese reading is a head start: these kanji signs mean almost the same in Japanese. Tap 🔊 to hear them.</p>
+    <div class="sign-grid" id="signs"></div>
+  </section>
+  <section id="tab-kana" class="tab">
+    <h2 class="section-title">Hiragana 平假名</h2>
+    <p class="muted">Tap a character to reveal its sound. Hiragana is used for native Japanese words and grammar.</p>
+    <div class="kana-grid" id="hiragana"></div>
+    <h2 class="section-title">Katakana 片假名</h2>
+    <p class="muted">Same sounds, sharper shapes — used for foreign words like アニメ (anime) and カード (card).</p>
+    <div class="kana-grid" id="katakana"></div>
+  </section>
+  <section id="tab-cards" class="tab">
+    <h2 class="section-title">Flashcards 生字卡</h2>
+    <p class="muted">Tap the card to flip it. Mark “I know this” or “Still learning” — cards you're still learning come back more often.</p>
+    <div id="flashcard"></div>
+    <div class="card-actions">
+      <button id="btnLearning" class="btn warn">Still learning 仲學緊</button>
+      <button id="btnKnow" class="btn good">I know this 識喇 ✓</button>
+    </div>
+    <p class="muted" id="deckInfo"></p>
+    <h3>Add your own word 加生字</h3>
+    <form id="addWord" class="add-word">
+      <input name="jp" required placeholder="Japanese 日本語" lang="ja">
+      <input name="romaji" placeholder="Romaji">
+      <input name="en" required placeholder="Meaning 意思">
+      <button class="btn" type="submit">Add to deck</button>
+    </form>
+    <div id="customWords"></div>
+  </section>
+  <section id="tab-quiz" class="tab">
+    <h2 class="section-title">Quizzes 測驗</h2>
+    <div class="quiz-picker" id="quizPicker">
+      <button class="btn" data-quiz="vocab">Vocabulary 生字</button>
+      <button class="btn" data-quiz="kana">Kana reading 假名</button>
+      <button class="btn" data-quiz="phrase">Phrase meanings 句子</button>
+    </div>
+    <p class="muted" id="quizScores"></p>
+    <div id="quiz"></div>
+  </section>
+  <section id="tab-phrasebook" class="tab">
+    <h2 class="section-title">Phrasebook 句子搜尋</h2>
+    <input id="search" type="search" placeholder="Search Japanese, romaji, English or Cantonese…">
+    <div id="phraseResults"></div>
+  </section>
+</main>
+<footer>
+  <p>Snapshot of the Muse learning dashboard, updated on request. Pronunciation uses your browser's Japanese voice (speechSynthesis ja-JP) — quality varies by device. 頑張って！</p>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

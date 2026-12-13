@@ -1,0 +1,38 @@
+# Learn Japanese — Anime & Japan Travel
+
+A beginner Japanese learning website built for Wo, a Hong Kong Cantonese speaker who loves anime and travelling to Japan. Static snapshot of the Muse learning dashboard, updated on request.
+
+## What's inside
+
+- **6 short lessons** — greetings, stations, food & konbini, anime/gashapon shopping, hotel & help, and lines you'll hear in anime. Each phrase has Japanese, romaji (toggle to hide), English and Cantonese notes, plus a 🔊 button using your browser's Japanese voice (`speechSynthesis`, `ja-JP`).
+- **Signs you can already read** — kanji signs whose meaning a Chinese reader can guess.
+- **Hiragana / katakana charts** — tap to reveal the sound.
+- **Flashcards** — mark “I know this” / “Still learning”; learning cards resurface more often. Add your own words to the deck.
+- **3 quizzes** — vocabulary, kana reading, phrase meanings, 10 questions each with feedback.
+- **Phrasebook search** across all lesson phrases.
+- Progress, card ratings, quiz best scores, custom words and study streak are saved in `localStorage`.
+
+## Run locally
+
+Data loads via `fetch`, so serve over HTTP rather than opening the file directly:
+
+```bash
+python3 -m http.server 8000
+# then open http://localhost:8000
+```
+
+## GitHub Pages
+
+Settings → Pages → Source: **Deploy from a branch**, branch **main**, folder **/ (root)**.
+
+## Data format
+
+`data/content.json`:
+
+- `lessons[]`: `id`, `icon`, `title`, `subtitle`, `intro`, `phrases[]` (`jp`, `romaji`, `en`, `yue`)
+- `signs[]`: `kanji`, `reading`, `en`, `yue`
+- `vocab[]`: flashcard/quiz words (`jp`, `romaji`, `en`, `yue`)
+
+## Notes
+
+Unofficial personal learning material. Pronunciation quality depends on the Japanese voice installed in your browser/device. 頑張って！
