@@ -61,11 +61,25 @@ function renderLessons() {
     <div class="yue muted">${esc(s.yue)}</div>
     <button class="speak" data-speak="${esc(s.kanji)}" aria-label="Listen">🔊</button></div>`).join("");
 }
+/* Traditional gojūon （五十音） layout: 10 columns (vowel, k, s, t, n, h, m, y, r, w)
+   × 5 rows (a, i, u, e, o). Each cell is [hiragana, katakana, romaji] or null for
+   the obsolete yi/ye/wi/we sounds. ん/ン sits in the u-row w-column and を/ヲ in
+   the o-row w-column, as on the printed chart. */
+const GOJUON = [
+  [["あ","ア","a"],["か","カ","ka"],["さ","サ","sa"],["た","タ","ta"],["な","ナ","na"],["は","ハ","ha"],["ま","マ","ma"],["や","ヤ","ya"],["ら","ラ","ra"],["わ","ワ","wa"]],
+  [["い","イ","i"],["き","キ","ki"],["し","シ","shi"],["ち","チ","chi"],["に","ニ","ni"],["ひ","ヒ","hi"],["み","ミ","mi"],null,["り","リ","ri"],null],
+  [["う","ウ","u"],["く","ク","ku"],["す","ス","su"],["つ","ツ","tsu"],["ぬ","ヌ","nu"],["ふ","フ","fu"],["む","ム","mu"],["ゆ","ユ","yu"],["る","ル","ru"],["ん","ン","n"]],
+  [["え","エ","e"],["け","ケ","ke"],["せ","セ","se"],["て","テ","te"],["ね","ネ","ne"],["へ","ヘ","he"],["め","メ","me"],null,["れ","レ","re"],null],
+  [["お","オ","o"],["こ","コ","ko"],["そ","ソ","so"],["と","ト","to"],["の","ノ","no"],["ほ","ホ","ho"],["も","モ","mo"],["よ","ヨ","yo"],["ろ","ロ","ro"],["を","ヲ","o"]]
+];
 function renderKana() {
-  const build = chars => [...chars].map((c, i) =>
-    `<div class="kana" data-kana="${c}" role="button" tabindex="0"><span lang="ja">${c}</span><small>${SOUNDS[i]}</small></div>`).join("");
-  $("#hiragana").innerHTML = build(HIRAGANA);
-  $("#katakana").innerHTML = build(KATAKANA);
+  const build = script => GOJUON.flatMap(row => row.map(cell => {
+    if (!cell) return `<div class="kana blank" aria-hidden="true"></div>`;
+    const kana = cell[script], romaji = cell[2];
+    return `<button type="button" class="kana" data-kana="${kana}" role="gridcell" aria-label="${kana}, ${romaji} — tap to hear"><span lang="ja">${kana}</span><small class="romaji">${romaji}</small></button>`;
+  })).join("");
+  $("#hiragana").innerHTML = build(0);
+  $("#katakana").innerHTML = build(1);
 }
 /* Flashcards */
 let currentCard = null, flipped = false;
@@ -204,7 +218,7 @@ async function init() {
       store.set("lessons-done", list); touchStreak(); renderLessons(); renderStats(); return;
     }
     const kana = e.target.closest("[data-kana]");
-    if (kana) { kana.classList.toggle("revealed"); speak(kana.dataset.kana); return; }
+    if (kana) { speak(kana.dataset.kana); return; }
     const del = e.target.closest("[data-del]");
     if (del) {
       const words = store.get("custom-words", []);

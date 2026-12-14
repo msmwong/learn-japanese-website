@@ -32,10 +32,15 @@ body.hide-romaji .romaji{display:none}
 .sign-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.7rem}
 .sign{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.8rem;text-align:center}
 .sign .kanji{font-size:1.9rem;font-weight:800}
-.kana-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:.5rem}
-.kana{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.6rem .2rem;text-align:center;cursor:pointer;font-size:1.5rem}
-.kana small{display:block;font-size:.8rem;color:var(--accent2);visibility:hidden}
-.kana.revealed small{visibility:visible}
+.kana-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:.3rem}
+.kana-grid{display:grid;grid-template-columns:repeat(10,minmax(52px,1fr));gap:.35rem;min-width:540px}
+.kana{background:#fdf6e3;border:1px solid var(--line);border-radius:10px;padding:.45rem .1rem;text-align:center;cursor:pointer;font-size:1.45rem;font-family:inherit;color:var(--ink);line-height:1.25}
+#katakana .kana{background:#eef4fb}
+.kana:hover{border-color:var(--accent2)}
+.kana:active{background:#fdecea}
+.kana:focus-visible{outline:3px solid var(--accent2);outline-offset:1px}
+.kana small{display:block;font-size:.78rem;color:var(--accent2)}
+.kana.blank{background:transparent;border:1px dashed var(--line);cursor:default;min-height:3.4rem}
 #flashcard .card{background:var(--card);border:2px solid var(--accent2);border-radius:20px;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;cursor:pointer;padding:1.2rem;text-align:center}
 #flashcard .front{font-size:2.2rem;font-weight:800}
 #flashcard .back{font-size:1.1rem}
