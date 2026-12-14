@@ -23,6 +23,7 @@
   <button data-tab="cards">Flashcards 生字卡</button>
   <button data-tab="quiz">Quizzes 測驗</button>
   <button data-tab="phrasebook">Phrasebook 搜尋</button>
+  <button data-tab="dictionary">Dictionary 字典</button>
 </nav>
 <main>
   <section id="tab-lessons" class="tab active">
@@ -73,6 +74,21 @@
     <h2 class="section-title">Phrasebook 句子搜尋</h2>
     <input id="search" type="search" placeholder="Search Japanese, romaji, English or Cantonese…">
     <div id="phraseResults"></div>
+  </section>
+  <section id="tab-dictionary" class="tab">
+    <h2 class="section-title">Dictionary 字典</h2>
+    <p class="muted">Type romaji (eki, aka), kana （えき） or kanji （駅） — or search in Chinese / English — and get the Chinese and English meaning. 打羅馬字、假名、漢字，或者中文／英文都得。</p>
+    <input id="dictSearch" type="search" placeholder="eki / えき / 駅 / 車站 / station…" autocomplete="off">
+    <div class="dict-examples">
+      <span class="muted">Try 試下：</span>
+      <button class="chip" data-dict-example="eki">eki</button>
+      <button class="chip" data-dict-example="えき">えき</button>
+      <button class="chip" data-dict-example="aka">aka</button>
+      <button class="chip" data-dict-example="車站">車站</button>
+      <button class="chip" data-dict-example="gashapon">gashapon</button>
+    </div>
+    <p class="muted" id="dictCount"></p>
+    <div id="dictResults"></div>
   </section>
 </main>
 <footer>

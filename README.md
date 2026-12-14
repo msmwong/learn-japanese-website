@@ -10,6 +10,7 @@ A beginner Japanese learning website built for Wo, a Hong Kong Cantonese speaker
 - **Flashcards** — mark “I know this” / “Still learning”; learning cards resurface more often. Add your own words to the deck.
 - **3 quizzes** — vocabulary, kana reading, phrase meanings, 10 questions each with feedback.
 - **Phrasebook search** across all lesson phrases.
+- **Dictionary 字典** — type romaji (eki, aka), kana （えき） or kanji （駅）, or search in Chinese/English, to get Chinese (Traditional) and English meanings with pronunciation. 195 entries in `data/dictionary.json`.
 - Progress, card ratings, quiz best scores, custom words and study streak are saved in `localStorage`.
 
 ## Run locally
@@ -32,6 +33,8 @@ Settings → Pages → Source: **Deploy from a branch**, branch **main**, folder
 - `lessons[]`: `id`, `icon`, `title`, `subtitle`, `intro`, `phrases[]` (`jp`, `romaji`, `en`, `yue`)
 - `signs[]`: `kanji`, `reading`, `en`, `yue`
 - `vocab[]`: flashcard/quiz words (`jp`, `romaji`, `en`, `yue`)
+
+`data/dictionary.json`: `entries[]` with `japanese`, `kana`, `romaji`, `chinese`, `english`, `category`.
 
 ## Notes
 

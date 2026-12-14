@@ -27,6 +27,7 @@ const KATAKANA = "アイウエオカキクケコサシスセソタチツテト�
 const SOUNDS = "a i u e o ka ki ku ke ko sa shi su se so ta chi tsu te to na ni nu ne no ha hi fu he ho ma mi mu me mo ya yu yo ra ri ru re ro wa wo n".split(" ");
 
 let DATA = null;
+let DICT = [];
 const allPhrases = () => DATA.lessons.flatMap(l => l.phrases.map(p => ({...p, lesson: l.title})));
 const deck = () => [...DATA.vocab, ...store.get("custom-words", [])];
 
@@ -191,6 +192,50 @@ function renderPhrasebook(filter) {
     ? rows.map(p => phraseHTML(p) + `<div class="muted" style="margin:-.3rem 0 .4rem 2.9rem">${esc(p.lesson)}</div>`).join("")
     : `<p class="muted">No phrases match “${esc(filter)}”.</p>`;
 }
+/* Dictionary: search by romaji (partial, macron-insensitive), kana, kanji,
+   Chinese or English. Exact matches rank first, then prefix, then substring. */
+const normRomaji = s => String(s || "").toLowerCase().normalize("NFKD")
+  .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
+function dictScore(e, q, qn) {
+  const romaji = normRomaji(e.romaji);
+  if (qn && romaji === qn) return 0;
+  if (e.japanese === q || e.kana === q) return 0;
+  if (qn && romaji.startsWith(qn)) return 1;
+  if (e.japanese.startsWith(q) || e.kana.startsWith(q)) return 1;
+  if (qn && romaji.includes(qn)) return 2;
+  if (e.japanese.includes(q) || e.kana.includes(q)) return 2;
+  if (e.chinese.includes(q) || e.english.toLowerCase().includes(q.toLowerCase())) return 3;
+  if (e.category.toLowerCase().includes(q.toLowerCase())) return 4;
+  return -1;
+}
+function renderDictionary(query) {
+  const q = (query || "").trim();
+  const box = $("#dictResults"), count = $("#dictCount");
+  if (!q) {
+    count.textContent = DICT.length + " words in the dictionary 字典入面有 " + DICT.length + " 個詞";
+    box.innerHTML = `<p class="muted">Start typing above — for example <strong>eki</strong>, <strong>えき</strong> or <strong>駅</strong>. 喺上面打字就得。</p>`;
+    return;
+  }
+  const qn = normRomaji(q);
+  const rows = DICT.map(e => ({ e, s: dictScore(e, q, qn) }))
+    .filter(r => r.s >= 0)
+    .sort((a, b) => a.s - b.s || a.e.romaji.length - b.e.romaji.length || a.e.romaji.localeCompare(b.e.romaji))
+    .slice(0, 50);
+  count.textContent = rows.length ? rows.length + " result(s) 搵到 " + rows.length + " 個" : "";
+  box.innerHTML = rows.length ? rows.map(({ e }) => `
+    <div class="dict-entry">
+      <button class="speak" data-speak="${esc(e.kana || e.japanese)}" aria-label="Listen">🔊</button>
+      <div>
+        <span class="jp" lang="ja">${esc(e.japanese)}</span>
+        ${e.kana && e.kana !== e.japanese ? `<span class="kana-reading" lang="ja">${esc(e.kana)}</span>` : ""}
+        <span class="romaji">${esc(e.romaji)}</span>
+        <span class="dict-cat">${esc(e.category)}</span>
+        <div class="dict-zh">${esc(e.chinese)}</div>
+        <div class="dict-en">${esc(e.english)}</div>
+      </div>
+    </div>`).join("")
+    : `<p class="muted">No match for “${esc(q)}” — try romaji (eki), kana （えき）, kanji （駅）, Chinese or English. 搵唔到，試下打羅馬字、假名、漢字、中文或者英文。</p>`;
+}
 async function init() {
   try {
     DATA = await (await fetch("data/content.json")).json();
@@ -199,7 +244,10 @@ async function init() {
       "<p>Could not load data/content.json. If you opened this file directly, serve it over HTTP instead: <code>python3 -m http.server</code></p>";
     return;
   }
-  renderStats(); renderLessons(); renderKana(); pickCard(); renderCustom(); renderScores(); renderPhrasebook("");
+  try {
+    DICT = (await (await fetch("data/dictionary.json")).json()).entries || [];
+  } catch (e) { DICT = []; }
+  renderStats(); renderLessons(); renderKana(); pickCard(); renderCustom(); renderScores(); renderPhrasebook(""); renderDictionary("");
   $("#romajiToggle").addEventListener("change", e =>
     document.body.classList.toggle("hide-romaji", !e.target.checked));
   $("#tabs").addEventListener("click", e => {
@@ -219,6 +267,8 @@ async function init() {
     }
     const kana = e.target.closest("[data-kana]");
     if (kana) { speak(kana.dataset.kana); return; }
+    const ex = e.target.closest("[data-dict-example]");
+    if (ex) { $("#dictSearch").value = ex.dataset.dictExample; renderDictionary(ex.dataset.dictExample); return; }
     const del = e.target.closest("[data-del]");
     if (del) {
       const words = store.get("custom-words", []);
@@ -240,5 +290,6 @@ async function init() {
     if (btn) makeQuiz(btn.dataset.quiz);
   });
   $("#search").addEventListener("input", e => renderPhrasebook(e.target.value));
+  $("#dictSearch").addEventListener("input", e => renderDictionary(e.target.value));
 }
 init();

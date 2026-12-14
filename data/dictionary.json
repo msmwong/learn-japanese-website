@@ -1,0 +1,1564 @@
+{
+ "entries": [
+  {
+   "japanese": "暑い",
+   "kana": "あつい",
+   "romaji": "atsui",
+   "chinese": "熱（天氣）",
+   "english": "hot (weather)",
+   "category": "Adjectives 形容詞"
+  },
+  {
+   "japanese": "古い",
+   "kana": "ふるい",
+   "romaji": "furui",
+   "chinese": "舊",
+   "english": "old (things)",
+   "category": "Adjectives 形容詞"
+  },
+  {
+   "japanese": "早い",
+   "kana": "はやい",
+   "romaji": "hayai",
+   "chinese": "早／快",
+   "english": "early / fast",
+   "category": "Adjectives 形容詞"
+  },
+  {
+   "japanese": "忙しい",
+   "kana": "いそがしい",
+   "romaji": "isogashii",
+   "chinese": "忙碌",
+   "english": "busy",
+   "category": "Adjectives 形容詞"
+  },
+  {
+   "japanese": "遅い",
+   "kana": "おそい",
+   "romaji": "osoi",
+   "chinese": "遲／慢",
+   "english": "late / slow",
+   "category": "Adjectives 形容詞"
+  },
+  {
+   "japanese": "寒い",
+   "kana": "さむい",
+   "romaji": "samui",
+   "chinese": "冷（天氣）",
+   "english": "cold (weather)",
+   "category": "Adjectives 形容詞"
+  },
+  {
+   "japanese": "楽しい",
+   "kana": "たのしい",
+   "romaji": "tanoshii",
+   "chinese": "開心／好玩",
+   "english": "fun / enjoyable",
+   "category": "Adjectives 形容詞"
+  },
+  {
+   "japanese": "嬉しい",
+   "kana": "うれしい",
+   "romaji": "ureshii",
+   "chinese": "高興",
+   "english": "happy / glad",
+   "category": "Adjectives 形容詞"
+  },
+  {
+   "japanese": "犬",
+   "kana": "いぬ",
+   "romaji": "inu",
+   "chinese": "狗",
+   "english": "dog",
+   "category": "Animals 動物"
+  },
+  {
+   "japanese": "鯉",
+   "kana": "こい",
+   "romaji": "koi",
+   "chinese": "鯉魚",
+   "english": "koi carp",
+   "category": "Animals 動物"
+  },
+  {
+   "japanese": "猫",
+   "kana": "ねこ",
+   "romaji": "neko",
+   "chinese": "貓",
+   "english": "cat",
+   "category": "Animals 動物"
+  },
+  {
+   "japanese": "袋をください",
+   "kana": "袋をください",
+   "romaji": "fukuro o kudasai",
+   "chinese": "唔該要個袋",
+   "english": "A bag, please",
+   "category": "Anime & Gashapon Shopping"
+  },
+  {
+   "japanese": "ガシャポンはどこですか",
+   "kana": "ガシャポンはどこですか",
+   "romaji": "gashapon wa doko desu ka",
+   "chinese": "扭蛋機喺邊？",
+   "english": "Where are the gashapon machines?",
+   "category": "Anime & Gashapon Shopping"
+  },
+  {
+   "japanese": "限定ですか",
+   "kana": "限定ですか",
+   "romaji": "gentei desu ka",
+   "chinese": "係唔係限定版？",
+   "english": "Is it a limited edition?",
+   "category": "Anime & Gashapon Shopping"
+  },
+  {
+   "japanese": "いくらですか",
+   "kana": "いくらですか",
+   "romaji": "ikura desu ka",
+   "chinese": "幾錢？（同 ikura 個名同音）",
+   "english": "How much is it?",
+   "category": "Anime & Gashapon Shopping"
+  },
+  {
+   "japanese": "免税できますか",
+   "kana": "免税できますか",
+   "romaji": "menzei dekimasu ka",
+   "chinese": "可唔可以免稅？",
+   "english": "Can I get tax-free?",
+   "category": "Anime & Gashapon Shopping"
+  },
+  {
+   "japanese": "在庫はありますか",
+   "kana": "在庫はありますか",
+   "romaji": "zaiko wa arimasu ka",
+   "chinese": "仲有冇貨？",
+   "english": "Do you have it in stock?",
+   "category": "Anime & Gashapon Shopping"
+  },
+  {
+   "japanese": "全種類ほしいです",
+   "kana": "全種類ほしいです",
+   "romaji": "zen-shurui hoshii desu",
+   "chinese": "我想儲齊全套",
+   "english": "I want the full set",
+   "category": "Anime & Gashapon Shopping"
+  },
+  {
+   "japanese": "アニメ",
+   "kana": "アニメ",
+   "romaji": "anime",
+   "chinese": "動畫",
+   "english": "anime",
+   "category": "Anime 動漫"
+  },
+  {
+   "japanese": "ゲーム",
+   "kana": "ゲーム",
+   "romaji": "gēmu",
+   "chinese": "遊戲",
+   "english": "game",
+   "category": "Anime 動漫"
+  },
+  {
+   "japanese": "かっこいい",
+   "kana": "かっこいい",
+   "romaji": "kakkoii",
+   "chinese": "有型",
+   "english": "cool / good-looking",
+   "category": "Anime 動漫"
+  },
+  {
+   "japanese": "かわいい",
+   "kana": "かわいい",
+   "romaji": "kawaii",
+   "chinese": "可愛",
+   "english": "cute",
+   "category": "Anime 動漫"
+  },
+  {
+   "japanese": "すごい",
+   "kana": "すごい",
+   "romaji": "sugoi",
+   "chinese": "好勁",
+   "english": "amazing",
+   "category": "Anime 動漫"
+  },
+  {
+   "japanese": "赤",
+   "kana": "あか",
+   "romaji": "aka",
+   "chinese": "紅色",
+   "english": "red",
+   "category": "Colours 顏色"
+  },
+  {
+   "japanese": "青",
+   "kana": "あお",
+   "romaji": "ao",
+   "chinese": "藍色",
+   "english": "blue",
+   "category": "Colours 顏色"
+  },
+  {
+   "japanese": "黄色",
+   "kana": "きいろ",
+   "romaji": "kiiro",
+   "chinese": "黃色",
+   "english": "yellow",
+   "category": "Colours 顏色"
+  },
+  {
+   "japanese": "黒",
+   "kana": "くろ",
+   "romaji": "kuro",
+   "chinese": "黑色",
+   "english": "black",
+   "category": "Colours 顏色"
+  },
+  {
+   "japanese": "緑",
+   "kana": "みどり",
+   "romaji": "midori",
+   "chinese": "綠色",
+   "english": "green",
+   "category": "Colours 顏色"
+  },
+  {
+   "japanese": "白",
+   "kana": "しろ",
+   "romaji": "shiro",
+   "chinese": "白色",
+   "english": "white",
+   "category": "Colours 顏色"
+  },
+  {
+   "japanese": "近く",
+   "kana": "ちかく",
+   "romaji": "chikaku",
+   "chinese": "附近",
+   "english": "nearby",
+   "category": "Directions 方向"
+  },
+  {
+   "japanese": "左",
+   "kana": "ひだり",
+   "romaji": "hidari",
+   "chinese": "左",
+   "english": "left",
+   "category": "Directions 方向"
+  },
+  {
+   "japanese": "前",
+   "kana": "まえ",
+   "romaji": "mae",
+   "chinese": "前面",
+   "english": "front",
+   "category": "Directions 方向"
+  },
+  {
+   "japanese": "右",
+   "kana": "みぎ",
+   "romaji": "migi",
+   "chinese": "右",
+   "english": "right",
+   "category": "Directions 方向"
+  },
+  {
+   "japanese": "遠い",
+   "kana": "とおい",
+   "romaji": "tōi",
+   "chinese": "遠",
+   "english": "far",
+   "category": "Directions 方向"
+  },
+  {
+   "japanese": "後ろ",
+   "kana": "うしろ",
+   "romaji": "ushiro",
+   "chinese": "後面",
+   "english": "behind",
+   "category": "Directions 方向"
+  },
+  {
+   "japanese": "温めてください",
+   "kana": "温めてください",
+   "romaji": "atatamete kudasai",
+   "chinese": "唔該叮熱佢",
+   "english": "Please warm it up (konbini)",
+   "category": "Food & Konbini"
+  },
+  {
+   "japanese": "ごちそうさまでした",
+   "kana": "ごちそうさまでした",
+   "romaji": "gochisōsama deshita",
+   "chinese": "食完講，多謝款待",
+   "english": "Thank you for the meal",
+   "category": "Food & Konbini"
+  },
+  {
+   "japanese": "いただきます",
+   "kana": "いただきます",
+   "romaji": "itadakimasu",
+   "chinese": "開餐前講，類似「我唔客氣喇」",
+   "english": "Said before eating (I humbly receive)",
+   "category": "Food & Konbini"
+  },
+  {
+   "japanese": "これをください",
+   "kana": "これをください",
+   "romaji": "kore o kudasai",
+   "chinese": "唔該呢個——指住講就得",
+   "english": "This one, please",
+   "category": "Food & Konbini"
+  },
+  {
+   "japanese": "美味しいです",
+   "kana": "美味しいです",
+   "romaji": "oishii desu",
+   "chinese": "好好食",
+   "english": "It's delicious",
+   "category": "Food & Konbini"
+  },
+  {
+   "japanese": "お会計お願いします",
+   "kana": "お会計お願いします",
+   "romaji": "okaikei onegai shimasu",
+   "chinese": "唔該埋單",
+   "english": "The bill, please",
+   "category": "Food & Konbini"
+  },
+  {
+   "japanese": "おすすめは何ですか",
+   "kana": "おすすめは何ですか",
+   "romaji": "osusume wa nan desu ka",
+   "chinese": "有咩推介？",
+   "english": "What do you recommend?",
+   "category": "Food & Konbini"
+  },
+  {
+   "japanese": "朝ご飯",
+   "kana": "あさごはん",
+   "romaji": "asagohan",
+   "chinese": "早餐",
+   "english": "breakfast",
+   "category": "Food 食物"
+  },
+  {
+   "japanese": "晩ご飯",
+   "kana": "ばんごはん",
+   "romaji": "bangohan",
+   "chinese": "晚餐",
+   "english": "dinner",
+   "category": "Food 食物"
+  },
+  {
+   "japanese": "ビール",
+   "kana": "ビール",
+   "romaji": "bīru",
+   "chinese": "啤酒",
+   "english": "beer",
+   "category": "Food 食物"
+  },
+  {
+   "japanese": "ご飯",
+   "kana": "ごはん",
+   "romaji": "gohan",
+   "chinese": "飯／一餐",
+   "english": "cooked rice / meal",
+   "category": "Food 食物"
+  },
+  {
+   "japanese": "昼ご飯",
+   "kana": "ひるごはん",
+   "romaji": "hirugohan",
+   "chinese": "午餐",
+   "english": "lunch",
+   "category": "Food 食物"
+  },
+  {
+   "japanese": "コーヒー",
+   "kana": "コーヒー",
+   "romaji": "kōhī",
+   "chinese": "咖啡",
+   "english": "coffee",
+   "category": "Food 食物"
+  },
+  {
+   "japanese": "果物",
+   "kana": "くだもの",
+   "romaji": "kudamono",
+   "chinese": "水果",
+   "english": "fruit",
+   "category": "Food 食物"
+  },
+  {
+   "japanese": "水",
+   "kana": "みず",
+   "romaji": "mizu",
+   "chinese": "水",
+   "english": "water",
+   "category": "Food 食物"
+  },
+  {
+   "japanese": "肉",
+   "kana": "にく",
+   "romaji": "niku",
+   "chinese": "肉",
+   "english": "meat",
+   "category": "Food 食物"
+  },
+  {
+   "japanese": "お茶",
+   "kana": "おちゃ",
+   "romaji": "ocha",
+   "chinese": "茶",
+   "english": "tea",
+   "category": "Food 食物"
+  },
+  {
+   "japanese": "魚",
+   "kana": "さかな",
+   "romaji": "sakana",
+   "chinese": "魚",
+   "english": "fish",
+   "category": "Food 食物"
+  },
+  {
+   "japanese": "寿司",
+   "kana": "すし",
+   "romaji": "sushi",
+   "chinese": "壽司",
+   "english": "sushi",
+   "category": "Food 食物"
+  },
+  {
+   "japanese": "卵",
+   "kana": "たまご",
+   "romaji": "tamago",
+   "chinese": "蛋",
+   "english": "egg",
+   "category": "Food 食物"
+  },
+  {
+   "japanese": "野菜",
+   "kana": "やさい",
+   "romaji": "yasai",
+   "chinese": "蔬菜",
+   "english": "vegetables",
+   "category": "Food 食物"
+  },
+  {
+   "japanese": "ありがとうございます",
+   "kana": "ありがとうございます",
+   "romaji": "arigatō gozaimasu",
+   "chinese": "多謝晒（禮貌版）",
+   "english": "Thank you very much",
+   "category": "Greetings & Basics"
+  },
+  {
+   "japanese": "香港から来ました",
+   "kana": "香港から来ました",
+   "romaji": "Honkon kara kimashita",
+   "chinese": "我由香港嚟㗎",
+   "english": "I came from Hong Kong",
+   "category": "Greetings & Basics"
+  },
+  {
+   "japanese": "こんにちは",
+   "kana": "こんにちは",
+   "romaji": "konnichiwa",
+   "chinese": "你好（日間用）",
+   "english": "Hello / good afternoon",
+   "category": "Greetings & Basics"
+  },
+  {
+   "japanese": "また来ます",
+   "kana": "また来ます",
+   "romaji": "mata kimasu",
+   "chinese": "我會再嚟",
+   "english": "I'll come again",
+   "category": "Greetings & Basics"
+  },
+  {
+   "japanese": "日本語を勉強しています",
+   "kana": "日本語を勉強しています",
+   "romaji": "Nihongo o benkyō shite imasu",
+   "chinese": "我學緊日文——講完通常會得到好多鼓勵",
+   "english": "I'm studying Japanese",
+   "category": "Greetings & Basics"
+  },
+  {
+   "japanese": "お願いします",
+   "kana": "お願いします",
+   "romaji": "onegai shimasu",
+   "chinese": "唔該／拜託",
+   "english": "Please (when requesting)",
+   "category": "Greetings & Basics"
+  },
+  {
+   "japanese": "すみません",
+   "kana": "すみません",
+   "romaji": "sumimasen",
+   "chinese": "唔好意思——叫人、道歉都用得",
+   "english": "Excuse me / sorry",
+   "category": "Greetings & Basics"
+  },
+  {
+   "japanese": "警察",
+   "kana": "けいさつ",
+   "romaji": "keisatsu",
+   "chinese": "警察",
+   "english": "police",
+   "category": "Help 求助"
+  },
+  {
+   "japanese": "チェックインお願いします",
+   "kana": "チェックインお願いします",
+   "romaji": "chekku-in onegai shimasu",
+   "chinese": "唔該 check-in",
+   "english": "Check-in, please",
+   "category": "Hotel & Help"
+  },
+  {
+   "japanese": "英語が話せる人はいますか",
+   "kana": "英語が話せる人はいますか",
+   "romaji": "Eigo ga hanaseru hito wa imasu ka",
+   "chinese": "有冇人識講英文？",
+   "english": "Is there someone who speaks English?",
+   "category": "Hotel & Help"
+  },
+  {
+   "japanese": "道に迷いました",
+   "kana": "道に迷いました",
+   "romaji": "michi ni mayoimashita",
+   "chinese": "我蕩失路",
+   "english": "I'm lost",
+   "category": "Hotel & Help"
+  },
+  {
+   "japanese": "もう一度お願いします",
+   "kana": "もう一度お願いします",
+   "romaji": "mō ichido onegai shimasu",
+   "chinese": "唔該講多次",
+   "english": "Once more, please",
+   "category": "Hotel & Help"
+  },
+  {
+   "japanese": "荷物を預けられますか",
+   "kana": "荷物を預けられますか",
+   "romaji": "nimotsu o azukeraremasu ka",
+   "chinese": "可唔可以寄放行李？",
+   "english": "Can I leave my luggage?",
+   "category": "Hotel & Help"
+  },
+  {
+   "japanese": "助けてください",
+   "kana": "助けてください",
+   "romaji": "tasukete kudasai",
+   "chinese": "唔該幫下我",
+   "english": "Please help me",
+   "category": "Hotel & Help"
+  },
+  {
+   "japanese": "予約しています",
+   "kana": "予約しています",
+   "romaji": "yoyaku shite imasu",
+   "chinese": "我有預訂",
+   "english": "I have a reservation",
+   "category": "Hotel & Help"
+  },
+  {
+   "japanese": "朝食",
+   "kana": "ちょうしょく",
+   "romaji": "chōshoku",
+   "chinese": "早餐（酒店）",
+   "english": "breakfast (hotel)",
+   "category": "Hotel 酒店"
+  },
+  {
+   "japanese": "部屋",
+   "kana": "へや",
+   "romaji": "heya",
+   "chinese": "房間",
+   "english": "room",
+   "category": "Hotel 酒店"
+  },
+  {
+   "japanese": "鍵",
+   "kana": "かぎ",
+   "romaji": "kagi",
+   "chinese": "鎖匙",
+   "english": "key",
+   "category": "Hotel 酒店"
+  },
+  {
+   "japanese": "荷物",
+   "kana": "にもつ",
+   "romaji": "nimotsu",
+   "chinese": "行李",
+   "english": "luggage",
+   "category": "Hotel 酒店"
+  },
+  {
+   "japanese": "温泉",
+   "kana": "おんせん",
+   "romaji": "onsen",
+   "chinese": "溫泉",
+   "english": "hot spring",
+   "category": "Hotel 酒店"
+  },
+  {
+   "japanese": "シャワー",
+   "kana": "シャワー",
+   "romaji": "shawā",
+   "chinese": "花灑",
+   "english": "shower",
+   "category": "Hotel 酒店"
+  },
+  {
+   "japanese": "タオル",
+   "kana": "タオル",
+   "romaji": "taoru",
+   "chinese": "毛巾",
+   "english": "towel",
+   "category": "Hotel 酒店"
+  },
+  {
+   "japanese": "ありがとう、また会おう",
+   "kana": "ありがとう、また会おう",
+   "romaji": "arigatō, mata aō",
+   "chinese": "多謝，再見啦",
+   "english": "Thank you — let's meet again",
+   "category": "Lines You'll Hear in Anime"
+  },
+  {
+   "japanese": "大丈夫",
+   "kana": "大丈夫",
+   "romaji": "daijōbu",
+   "chinese": "冇事／唔緊要",
+   "english": "It's okay / I'm fine",
+   "category": "Lines You'll Hear in Anime"
+  },
+  {
+   "japanese": "頑張って",
+   "kana": "頑張って",
+   "romaji": "ganbatte",
+   "chinese": "加油！",
+   "english": "Do your best! / Hang in there!",
+   "category": "Lines You'll Hear in Anime"
+  },
+  {
+   "japanese": "変身",
+   "kana": "変身",
+   "romaji": "henshin",
+   "chinese": "變身！幪面超人招牌",
+   "english": "Transform!",
+   "category": "Lines You'll Hear in Anime"
+  },
+  {
+   "japanese": "行くぞ",
+   "kana": "行くぞ",
+   "romaji": "iku zo",
+   "chinese": "上啦！——悟空式講法",
+   "english": "Let's go! (rough, masculine)",
+   "category": "Lines You'll Hear in Anime"
+  },
+  {
+   "japanese": "約束だよ",
+   "kana": "約束だよ",
+   "romaji": "yakusoku da yo",
+   "chinese": "約定㗎",
+   "english": "It's a promise",
+   "category": "Lines You'll Hear in Anime"
+  },
+  {
+   "japanese": "やった",
+   "kana": "やった",
+   "romaji": "yatta",
+   "chinese": "成功喇！",
+   "english": "I did it! / Yes!",
+   "category": "Lines You'll Hear in Anime"
+  },
+  {
+   "japanese": "雨",
+   "kana": "あめ",
+   "romaji": "ame",
+   "chinese": "雨",
+   "english": "rain",
+   "category": "Nature 自然"
+  },
+  {
+   "japanese": "花",
+   "kana": "はな",
+   "romaji": "hana",
+   "chinese": "花",
+   "english": "flower",
+   "category": "Nature 自然"
+  },
+  {
+   "japanese": "桜",
+   "kana": "さくら",
+   "romaji": "sakura",
+   "chinese": "櫻花",
+   "english": "cherry blossom",
+   "category": "Nature 自然"
+  },
+  {
+   "japanese": "空",
+   "kana": "そら",
+   "romaji": "sora",
+   "chinese": "天空",
+   "english": "sky",
+   "category": "Nature 自然"
+  },
+  {
+   "japanese": "海",
+   "kana": "うみ",
+   "romaji": "umi",
+   "chinese": "海",
+   "english": "sea",
+   "category": "Nature 自然"
+  },
+  {
+   "japanese": "山",
+   "kana": "やま",
+   "romaji": "yama",
+   "chinese": "山",
+   "english": "mountain",
+   "category": "Nature 自然"
+  },
+  {
+   "japanese": "雪",
+   "kana": "ゆき",
+   "romaji": "yuki",
+   "chinese": "雪",
+   "english": "snow",
+   "category": "Nature 自然"
+  },
+  {
+   "japanese": "五",
+   "kana": "ご",
+   "romaji": "go",
+   "chinese": "五",
+   "english": "five",
+   "category": "Numbers 數字"
+  },
+  {
+   "japanese": "八",
+   "kana": "はち",
+   "romaji": "hachi",
+   "chinese": "八",
+   "english": "eight",
+   "category": "Numbers 數字"
+  },
+  {
+   "japanese": "百",
+   "kana": "ひゃく",
+   "romaji": "hyaku",
+   "chinese": "百",
+   "english": "hundred",
+   "category": "Numbers 數字"
+  },
+  {
+   "japanese": "一",
+   "kana": "いち",
+   "romaji": "ichi",
+   "chinese": "一",
+   "english": "one",
+   "category": "Numbers 數字"
+  },
+  {
+   "japanese": "十",
+   "kana": "じゅう",
+   "romaji": "jū",
+   "chinese": "十",
+   "english": "ten",
+   "category": "Numbers 數字"
+  },
+  {
+   "japanese": "九",
+   "kana": "きゅう",
+   "romaji": "kyū",
+   "chinese": "九",
+   "english": "nine",
+   "category": "Numbers 數字"
+  },
+  {
+   "japanese": "万",
+   "kana": "まん",
+   "romaji": "man",
+   "chinese": "萬",
+   "english": "ten thousand",
+   "category": "Numbers 數字"
+  },
+  {
+   "japanese": "七",
+   "kana": "なな",
+   "romaji": "nana",
+   "chinese": "七",
+   "english": "seven",
+   "category": "Numbers 數字"
+  },
+  {
+   "japanese": "二",
+   "kana": "に",
+   "romaji": "ni",
+   "chinese": "二",
+   "english": "two",
+   "category": "Numbers 數字"
+  },
+  {
+   "japanese": "六",
+   "kana": "ろく",
+   "romaji": "roku",
+   "chinese": "六",
+   "english": "six",
+   "category": "Numbers 數字"
+  },
+  {
+   "japanese": "三",
+   "kana": "さん",
+   "romaji": "san",
+   "chinese": "三",
+   "english": "three",
+   "category": "Numbers 數字"
+  },
+  {
+   "japanese": "千",
+   "kana": "せん",
+   "romaji": "sen",
+   "chinese": "千",
+   "english": "thousand",
+   "category": "Numbers 數字"
+  },
+  {
+   "japanese": "四",
+   "kana": "よん",
+   "romaji": "yon",
+   "chinese": "四",
+   "english": "four",
+   "category": "Numbers 數字"
+  },
+  {
+   "japanese": "学生",
+   "kana": "がくせい",
+   "romaji": "gakusei",
+   "chinese": "學生",
+   "english": "student",
+   "category": "People 人物"
+  },
+  {
+   "japanese": "家族",
+   "kana": "かぞく",
+   "romaji": "kazoku",
+   "chinese": "家人",
+   "english": "family",
+   "category": "People 人物"
+  },
+  {
+   "japanese": "子供",
+   "kana": "こども",
+   "romaji": "kodomo",
+   "chinese": "小朋友",
+   "english": "child",
+   "category": "People 人物"
+  },
+  {
+   "japanese": "女",
+   "kana": "おんな",
+   "romaji": "onna",
+   "chinese": "女人",
+   "english": "woman",
+   "category": "People 人物"
+  },
+  {
+   "japanese": "男",
+   "kana": "おとこ",
+   "romaji": "otoko",
+   "chinese": "男人",
+   "english": "man",
+   "category": "People 人物"
+  },
+  {
+   "japanese": "先生",
+   "kana": "せんせい",
+   "romaji": "sensei",
+   "chinese": "老師",
+   "english": "teacher",
+   "category": "People 人物"
+  },
+  {
+   "japanese": "友達",
+   "kana": "ともだち",
+   "romaji": "tomodachi",
+   "chinese": "朋友",
+   "english": "friend",
+   "category": "People 人物"
+  },
+  {
+   "japanese": "病院",
+   "kana": "びょういん",
+   "romaji": "byōin",
+   "chinese": "醫院",
+   "english": "hospital",
+   "category": "Places 地方"
+  },
+  {
+   "japanese": "香港",
+   "kana": "ほんこん",
+   "romaji": "honkon",
+   "chinese": "香港",
+   "english": "Hong Kong",
+   "category": "Places 地方"
+  },
+  {
+   "japanese": "京都",
+   "kana": "きょうと",
+   "romaji": "kyōto",
+   "chinese": "京都",
+   "english": "Kyoto",
+   "category": "Places 地方"
+  },
+  {
+   "japanese": "店",
+   "kana": "みせ",
+   "romaji": "mise",
+   "chinese": "店",
+   "english": "shop",
+   "category": "Places 地方"
+  },
+  {
+   "japanese": "日本",
+   "kana": "にほん",
+   "romaji": "nihon",
+   "chinese": "日本",
+   "english": "Japan",
+   "category": "Places 地方"
+  },
+  {
+   "japanese": "大阪",
+   "kana": "おおさか",
+   "romaji": "ōsaka",
+   "chinese": "大阪",
+   "english": "Osaka",
+   "category": "Places 地方"
+  },
+  {
+   "japanese": "レストラン",
+   "kana": "レストラン",
+   "romaji": "resutoran",
+   "chinese": "餐廳",
+   "english": "restaurant",
+   "category": "Places 地方"
+  },
+  {
+   "japanese": "東京",
+   "kana": "とうきょう",
+   "romaji": "tōkyō",
+   "chinese": "東京",
+   "english": "Tokyo",
+   "category": "Places 地方"
+  },
+  {
+   "japanese": "薬局",
+   "kana": "やっきょく",
+   "romaji": "yakkyoku",
+   "chinese": "藥房",
+   "english": "pharmacy",
+   "category": "Places 地方"
+  },
+  {
+   "japanese": "円",
+   "kana": "えん",
+   "romaji": "en",
+   "chinese": "日圓",
+   "english": "yen",
+   "category": "Shopping 購物"
+  },
+  {
+   "japanese": "現金",
+   "kana": "げんきん",
+   "romaji": "genkin",
+   "chinese": "現金",
+   "english": "cash",
+   "category": "Shopping 購物"
+  },
+  {
+   "japanese": "クレジットカード",
+   "kana": "クレジットカード",
+   "romaji": "kurejitto kādo",
+   "chinese": "信用卡",
+   "english": "credit card",
+   "category": "Shopping 購物"
+  },
+  {
+   "japanese": "お金",
+   "kana": "おかね",
+   "romaji": "okane",
+   "chinese": "錢",
+   "english": "money",
+   "category": "Shopping 購物"
+  },
+  {
+   "japanese": "注意",
+   "kana": "注意",
+   "romaji": "chūi",
+   "chinese": "注意",
+   "english": "Caution",
+   "category": "Signs 指示牌"
+  },
+  {
+   "japanese": "出口",
+   "kana": "出口",
+   "romaji": "deguchi",
+   "chinese": "出口——同中文一樣",
+   "english": "Exit",
+   "category": "Signs 指示牌"
+  },
+  {
+   "japanese": "営業中",
+   "kana": "営業中",
+   "romaji": "eigyō-chū",
+   "chinese": "營業中",
+   "english": "Open for business",
+   "category": "Signs 指示牌"
+  },
+  {
+   "japanese": "入口",
+   "kana": "入口",
+   "romaji": "iriguchi",
+   "chinese": "入口",
+   "english": "Entrance",
+   "category": "Signs 指示牌"
+  },
+  {
+   "japanese": "準備中",
+   "kana": "準備中",
+   "romaji": "junbi-chū",
+   "chinese": "準備中——即係未開門",
+   "english": "Preparing / not yet open",
+   "category": "Signs 指示牌"
+  },
+  {
+   "japanese": "切符",
+   "kana": "切符",
+   "romaji": "kippu",
+   "chinese": "車飛",
+   "english": "Ticket",
+   "category": "Signs 指示牌"
+  },
+  {
+   "japanese": "無料",
+   "kana": "無料",
+   "romaji": "muryō",
+   "chinese": "免費",
+   "english": "Free of charge",
+   "category": "Signs 指示牌"
+  },
+  {
+   "japanese": "新発売",
+   "kana": "新発売",
+   "romaji": "shin-hatsubai",
+   "chinese": "新發售",
+   "english": "New release",
+   "category": "Signs 指示牌"
+  },
+  {
+   "japanese": "売切",
+   "kana": "売切",
+   "romaji": "urikire",
+   "chinese": "售罄",
+   "english": "Sold out",
+   "category": "Signs 指示牌"
+  },
+  {
+   "japanese": "出口はどこですか",
+   "kana": "出口はどこですか",
+   "romaji": "deguchi wa doko desu ka",
+   "chinese": "出口喺邊？",
+   "english": "Where is the exit?",
+   "category": "Stations & Getting Around"
+  },
+  {
+   "japanese": "駅はどこですか",
+   "kana": "駅はどこですか",
+   "romaji": "eki wa doko desu ka",
+   "chinese": "車站喺邊？",
+   "english": "Where is the station?",
+   "category": "Stations & Getting Around"
+  },
+  {
+   "japanese": "ICカードは使えますか",
+   "kana": "ICカードは使えますか",
+   "romaji": "IC kādo wa tsukaemasu ka",
+   "chinese": "用唔用到 IC 卡（八達通咁嘅 Suica）？",
+   "english": "Can I use an IC card?",
+   "category": "Stations & Getting Around"
+  },
+  {
+   "japanese": "切符をください",
+   "kana": "切符をください",
+   "romaji": "kippu o kudasai",
+   "chinese": "唔該一張飛",
+   "english": "A ticket, please",
+   "category": "Stations & Getting Around"
+  },
+  {
+   "japanese": "この電車は新宿に行きますか",
+   "kana": "この電車は新宿に行きますか",
+   "romaji": "kono densha wa Shinjuku ni ikimasu ka",
+   "chinese": "呢班車去唔去新宿？",
+   "english": "Does this train go to Shinjuku?",
+   "category": "Stations & Getting Around"
+  },
+  {
+   "japanese": "何番線ですか",
+   "kana": "何番線ですか",
+   "romaji": "nanban-sen desu ka",
+   "chinese": "幾號月台？",
+   "english": "Which platform number?",
+   "category": "Stations & Getting Around"
+  },
+  {
+   "japanese": "乗り換えはどこですか",
+   "kana": "乗り換えはどこですか",
+   "romaji": "norikae wa doko desu ka",
+   "chinese": "喺邊度轉車？",
+   "english": "Where do I transfer?",
+   "category": "Stations & Getting Around"
+  },
+  {
+   "japanese": "映画",
+   "kana": "えいが",
+   "romaji": "eiga",
+   "chinese": "電影",
+   "english": "movie",
+   "category": "Things 物件"
+  },
+  {
+   "japanese": "本",
+   "kana": "ほん",
+   "romaji": "hon",
+   "chinese": "書",
+   "english": "book",
+   "category": "Things 物件"
+  },
+  {
+   "japanese": "充電",
+   "kana": "じゅうでん",
+   "romaji": "jūden",
+   "chinese": "充電",
+   "english": "charging",
+   "category": "Things 物件"
+  },
+  {
+   "japanese": "傘",
+   "kana": "かさ",
+   "romaji": "kasa",
+   "chinese": "雨傘",
+   "english": "umbrella",
+   "category": "Things 物件"
+  },
+  {
+   "japanese": "携帯",
+   "kana": "けいたい",
+   "romaji": "keitai",
+   "chinese": "手機",
+   "english": "mobile phone",
+   "category": "Things 物件"
+  },
+  {
+   "japanese": "音楽",
+   "kana": "おんがく",
+   "romaji": "ongaku",
+   "chinese": "音樂",
+   "english": "music",
+   "category": "Things 物件"
+  },
+  {
+   "japanese": "写真",
+   "kana": "しゃしん",
+   "romaji": "shashin",
+   "chinese": "相片",
+   "english": "photo",
+   "category": "Things 物件"
+  },
+  {
+   "japanese": "歌",
+   "kana": "うた",
+   "romaji": "uta",
+   "chinese": "歌",
+   "english": "song",
+   "category": "Things 物件"
+  },
+  {
+   "japanese": "Wi-Fi",
+   "kana": "ワイファイ",
+   "romaji": "waifai",
+   "chinese": "Wi-Fi",
+   "english": "Wi-Fi",
+   "category": "Things 物件"
+  },
+  {
+   "japanese": "朝",
+   "kana": "あさ",
+   "romaji": "asa",
+   "chinese": "早上",
+   "english": "morning",
+   "category": "Time 時間"
+  },
+  {
+   "japanese": "午後",
+   "kana": "ごご",
+   "romaji": "gogo",
+   "chinese": "下午",
+   "english": "p.m.",
+   "category": "Time 時間"
+  },
+  {
+   "japanese": "午前",
+   "kana": "ごぜん",
+   "romaji": "gozen",
+   "chinese": "上午",
+   "english": "a.m.",
+   "category": "Time 時間"
+  },
+  {
+   "japanese": "今",
+   "kana": "いま",
+   "romaji": "ima",
+   "chinese": "現在",
+   "english": "now",
+   "category": "Time 時間"
+  },
+  {
+   "japanese": "昨日",
+   "kana": "きのう",
+   "romaji": "kinō",
+   "chinese": "昨日",
+   "english": "yesterday",
+   "category": "Time 時間"
+  },
+  {
+   "japanese": "夜",
+   "kana": "よる",
+   "romaji": "yoru",
+   "chinese": "夜晚",
+   "english": "night",
+   "category": "Time 時間"
+  },
+  {
+   "japanese": "バス",
+   "kana": "バス",
+   "romaji": "basu",
+   "chinese": "巴士",
+   "english": "bus",
+   "category": "Travel 交通"
+  },
+  {
+   "japanese": "地図",
+   "kana": "ちず",
+   "romaji": "chizu",
+   "chinese": "地圖",
+   "english": "map",
+   "category": "Travel 交通"
+  },
+  {
+   "japanese": "電車",
+   "kana": "でんしゃ",
+   "romaji": "densha",
+   "chinese": "電車",
+   "english": "train",
+   "category": "Travel 交通"
+  },
+  {
+   "japanese": "駅",
+   "kana": "えき",
+   "romaji": "eki",
+   "chinese": "車站",
+   "english": "station",
+   "category": "Travel 交通"
+  },
+  {
+   "japanese": "飛行機",
+   "kana": "ひこうき",
+   "romaji": "hikōki",
+   "chinese": "飛機",
+   "english": "airplane",
+   "category": "Travel 交通"
+  },
+  {
+   "japanese": "自転車",
+   "kana": "じてんしゃ",
+   "romaji": "jitensha",
+   "chinese": "單車",
+   "english": "bicycle",
+   "category": "Travel 交通"
+  },
+  {
+   "japanese": "空港",
+   "kana": "くうこう",
+   "romaji": "kūkō",
+   "chinese": "機場",
+   "english": "airport",
+   "category": "Travel 交通"
+  },
+  {
+   "japanese": "道",
+   "kana": "みち",
+   "romaji": "michi",
+   "chinese": "路",
+   "english": "road / way",
+   "category": "Travel 交通"
+  },
+  {
+   "japanese": "タクシー",
+   "kana": "タクシー",
+   "romaji": "takushī",
+   "chinese": "的士",
+   "english": "taxi",
+   "category": "Travel 交通"
+  },
+  {
+   "japanese": "トイレ",
+   "kana": "トイレ",
+   "romaji": "toire",
+   "chinese": "洗手間",
+   "english": "toilet",
+   "category": "Travel 交通"
+  },
+  {
+   "japanese": "話す",
+   "kana": "はなす",
+   "romaji": "hanasu",
+   "chinese": "講",
+   "english": "to speak",
+   "category": "Verbs 動詞"
+  },
+  {
+   "japanese": "欲しい",
+   "kana": "ほしい",
+   "romaji": "hoshii",
+   "chinese": "想要",
+   "english": "want (thing)",
+   "category": "Verbs 動詞"
+  },
+  {
+   "japanese": "行く",
+   "kana": "いく",
+   "romaji": "iku",
+   "chinese": "去",
+   "english": "to go",
+   "category": "Verbs 動詞"
+  },
+  {
+   "japanese": "買う",
+   "kana": "かう",
+   "romaji": "kau",
+   "chinese": "買",
+   "english": "to buy",
+   "category": "Verbs 動詞"
+  },
+  {
+   "japanese": "聞く",
+   "kana": "きく",
+   "romaji": "kiku",
+   "chinese": "聽／問",
+   "english": "to listen / ask",
+   "category": "Verbs 動詞"
+  },
+  {
+   "japanese": "来る",
+   "kana": "くる",
+   "romaji": "kuru",
+   "chinese": "來",
+   "english": "to come",
+   "category": "Verbs 動詞"
+  },
+  {
+   "japanese": "見る",
+   "kana": "みる",
+   "romaji": "miru",
+   "chinese": "看",
+   "english": "to see / watch",
+   "category": "Verbs 動詞"
+  },
+  {
+   "japanese": "飲む",
+   "kana": "のむ",
+   "romaji": "nomu",
+   "chinese": "飲",
+   "english": "to drink",
+   "category": "Verbs 動詞"
+  },
+  {
+   "japanese": "知る",
+   "kana": "しる",
+   "romaji": "shiru",
+   "chinese": "知道",
+   "english": "to know",
+   "category": "Verbs 動詞"
+  },
+  {
+   "japanese": "好き",
+   "kana": "すき",
+   "romaji": "suki",
+   "chinese": "喜歡",
+   "english": "like / favourite",
+   "category": "Verbs 動詞"
+  },
+  {
+   "japanese": "食べる",
+   "kana": "たべる",
+   "romaji": "taberu",
+   "chinese": "食",
+   "english": "to eat",
+   "category": "Verbs 動詞"
+  },
+  {
+   "japanese": "分かる",
+   "kana": "わかる",
+   "romaji": "wakaru",
+   "chinese": "明白",
+   "english": "to understand",
+   "category": "Verbs 動詞"
+  },
+  {
+   "japanese": "明日",
+   "kana": "明日",
+   "romaji": "ashita",
+   "chinese": "聽日",
+   "english": "tomorrow",
+   "category": "Vocabulary 生字"
+  },
+  {
+   "japanese": "新しい",
+   "kana": "新しい",
+   "romaji": "atarashii",
+   "chinese": "新",
+   "english": "new",
+   "category": "Vocabulary 生字"
+  },
+  {
+   "japanese": "小さい",
+   "kana": "小さい",
+   "romaji": "chiisai",
+   "chinese": "細",
+   "english": "small",
+   "category": "Vocabulary 生字"
+  },
+  {
+   "japanese": "フィギュア",
+   "kana": "フィギュア",
+   "romaji": "figyua",
+   "chinese": "figure／手辦",
+   "english": "figure (collectible)",
+   "category": "Vocabulary 生字"
+  },
+  {
+   "japanese": "ガシャポン",
+   "kana": "ガシャポン",
+   "romaji": "gashapon",
+   "chinese": "扭蛋",
+   "english": "capsule toys",
+   "category": "Vocabulary 生字"
+  },
+  {
+   "japanese": "限定",
+   "kana": "限定",
+   "romaji": "gentei",
+   "chinese": "限定",
+   "english": "limited edition",
+   "category": "Vocabulary 生字"
+  },
+  {
+   "japanese": "ホテル",
+   "kana": "ホテル",
+   "romaji": "hoteru",
+   "chinese": "酒店",
+   "english": "hotel",
+   "category": "Vocabulary 生字"
+  },
+  {
+   "japanese": "カード",
+   "kana": "カード",
+   "romaji": "kādo",
+   "chinese": "卡",
+   "english": "card",
+   "category": "Vocabulary 生字"
+  },
+  {
+   "japanese": "コンビニ",
+   "kana": "コンビニ",
+   "romaji": "konbini",
+   "chinese": "便利店",
+   "english": "convenience store",
+   "category": "Vocabulary 生字"
+  },
+  {
+   "japanese": "今日",
+   "kana": "今日",
+   "romaji": "kyō",
+   "chinese": "今日",
+   "english": "today",
+   "category": "Vocabulary 生字"
+  },
+  {
+   "japanese": "漫画",
+   "kana": "漫画",
+   "romaji": "manga",
+   "chinese": "漫畫",
+   "english": "manga / comics",
+   "category": "Vocabulary 生字"
+  },
+  {
+   "japanese": "美味しい",
+   "kana": "美味しい",
+   "romaji": "oishii",
+   "chinese": "好食",
+   "english": "delicious",
+   "category": "Vocabulary 生字"
+  },
+  {
+   "japanese": "大きい",
+   "kana": "大きい",
+   "romaji": "ōkii",
+   "chinese": "大",
+   "english": "big",
+   "category": "Vocabulary 生字"
+  },
+  {
+   "japanese": "ラーメン",
+   "kana": "ラーメン",
+   "romaji": "rāmen",
+   "chinese": "拉麵",
+   "english": "ramen",
+   "category": "Vocabulary 生字"
+  },
+  {
+   "japanese": "高い",
+   "kana": "高い",
+   "romaji": "takai",
+   "chinese": "貴／高",
+   "english": "expensive / tall",
+   "category": "Vocabulary 生字"
+  },
+  {
+   "japanese": "安い",
+   "kana": "安い",
+   "romaji": "yasui",
+   "chinese": "平",
+   "english": "cheap",
+   "category": "Vocabulary 生字"
+  },
+  {
+   "japanese": "予約",
+   "kana": "予約",
+   "romaji": "yoyaku",
+   "chinese": "預訂",
+   "english": "reservation",
+   "category": "Vocabulary 生字"
+  }
+ ]
+}

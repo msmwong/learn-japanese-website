@@ -46,8 +46,17 @@ body.hide-romaji .romaji{display:none}
 #flashcard .back{font-size:1.1rem}
 .card-actions{display:flex;justify-content:center;gap:.6rem;margin-top:.8rem;flex-wrap:wrap}
 .add-word{display:flex;gap:.5rem;flex-wrap:wrap}
-.add-word input,#search{padding:.55rem .8rem;border:1px solid var(--line);border-radius:10px;font-size:1rem}
-#search{width:100%;margin-bottom:.8rem}
+.add-word input,#search,#dictSearch{padding:.55rem .8rem;border:1px solid var(--line);border-radius:10px;font-size:1rem}
+#search,#dictSearch{width:100%;margin-bottom:.8rem}
+.dict-examples{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;margin-bottom:.4rem}
+.chip{border:1px solid var(--accent2);background:#fff;color:var(--accent2);border-radius:999px;padding:.2rem .8rem;font-weight:600;cursor:pointer}
+.chip:hover{background:#eef4fb}
+.dict-entry{display:flex;gap:.7rem;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.7rem .9rem;margin:.5rem 0}
+.dict-entry .jp{font-size:1.35rem;font-weight:800}
+.kana-reading{color:var(--muted);margin-left:.4rem}
+.dict-cat{float:right;color:var(--muted);font-size:.8rem;border:1px solid var(--line);border-radius:999px;padding:.05rem .6rem}
+.dict-zh{font-size:1.05rem;font-weight:600}
+.dict-en{color:var(--muted)}
 .quiz-q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem}
 .quiz-q .q{font-size:1.5rem;font-weight:800}
 .choices{display:grid;gap:.5rem;margin-top:.7rem}
