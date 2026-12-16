@@ -45,7 +45,9 @@ body.hide-romaji .romaji{display:none}
 #flashcard .front{font-size:2.2rem;font-weight:800}
 #flashcard .back{font-size:1.1rem}
 .card-actions{display:flex;justify-content:center;gap:.6rem;margin-top:.8rem;flex-wrap:wrap}
-.add-word{display:flex;gap:.5rem;flex-wrap:wrap}
+.add-word{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.add-word input{flex:1 1 170px;min-width:0}
+#addWordStatus{min-height:1.55em;margin:.35rem 0 0}
 .add-word input,#search,#dictSearch{padding:.55rem .8rem;border:1px solid var(--line);border-radius:10px;font-size:1rem}
 #search,#dictSearch{width:100%;margin-bottom:.8rem}
 .dict-examples{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;margin-bottom:.4rem}

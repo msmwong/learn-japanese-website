@@ -116,7 +116,7 @@ function renderCustom() {
       `<div class="phrase"><button class="speak" data-speak="${esc(w.jp)}">🔊</button>
        <div><span class="jp" lang="ja">${esc(w.jp)}</span> <span class="romaji">${esc(w.romaji)}</span>
        — ${esc(w.en)} <button class="btn warn" data-del="${i}">Delete</button></div></div>`).join("")
-    : "";
+    : `<p class="muted">No words added yet. 你未加生字。</p>`;
 }
 /* Quizzes */
 const shuffle = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]);
@@ -274,6 +274,7 @@ async function init() {
       const words = store.get("custom-words", []);
       words.splice(Number(del.dataset.del), 1);
       store.set("custom-words", words); renderCustom(); pickCard();
+      $("#addWordStatus").textContent = "Word deleted. 已刪除。";
     }
   });
   $("#btnKnow").addEventListener("click", () => rate("know"));
@@ -282,8 +283,10 @@ async function init() {
     e.preventDefault();
     const fd = new FormData(e.target);
     const words = store.get("custom-words", []);
-    words.push({ jp: fd.get("jp").trim(), romaji: fd.get("romaji").trim(), en: fd.get("en").trim(), yue: "" });
+    const word = { jp: fd.get("jp").trim(), romaji: fd.get("romaji").trim(), en: fd.get("en").trim(), yue: "" };
+    words.push(word);
     store.set("custom-words", words); e.target.reset(); renderCustom(); pickCard();
+    $("#addWordStatus").textContent = `Added ${word.jp} to your flashcards. 已加入生字卡。`;
   });
   $("#quizPicker").addEventListener("click", e => {
     const btn = e.target.closest("[data-quiz]");

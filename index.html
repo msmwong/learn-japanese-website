@@ -21,6 +21,7 @@
   <button data-tab="lessons" class="active">Lessons 課程</button>
   <button data-tab="kana">Kana 假名</button>
   <button data-tab="cards">Flashcards 生字卡</button>
+  <button data-tab="add-word">Add Word 加生字</button>
   <button data-tab="quiz">Quizzes 測驗</button>
   <button data-tab="phrasebook">Phrasebook 搜尋</button>
   <button data-tab="dictionary">Dictionary 字典</button>
@@ -51,13 +52,17 @@
       <button id="btnKnow" class="btn good">I know this 識喇 ✓</button>
     </div>
     <p class="muted" id="deckInfo"></p>
-    <h3>Add your own word 加生字</h3>
+  </section>
+  <section id="tab-add-word" class="tab">
+    <h2 class="section-title">Add Word 加生字</h2>
+    <p class="muted">Add your own vocabulary here. New words are saved in this browser and join your Flashcards deck automatically. 喺呢度加自己嘅生字，儲存後會自動加入生字卡。</p>
     <form id="addWord" class="add-word">
-      <input name="jp" required placeholder="Japanese 日本語" lang="ja">
-      <input name="romaji" placeholder="Romaji">
-      <input name="en" required placeholder="Meaning 意思">
-      <button class="btn" type="submit">Add to deck</button>
+      <input name="jp" required placeholder="Japanese 日本語" aria-label="Japanese word" lang="ja">
+      <input name="romaji" placeholder="Romaji" aria-label="Romaji">
+      <input name="en" required placeholder="Meaning 意思" aria-label="Meaning">
+      <button class="btn" type="submit">Add to deck 加入生字卡</button>
     </form>
+    <p class="muted" id="addWordStatus" role="status" aria-live="polite"></p>
     <div id="customWords"></div>
   </section>
   <section id="tab-quiz" class="tab">

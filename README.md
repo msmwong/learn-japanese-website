@@ -7,7 +7,8 @@ A beginner Japanese learning website built for Wo, a Hong Kong Cantonese speaker
 - **6 short lessons** — greetings, stations, food & konbini, anime/gashapon shopping, hotel & help, and lines you'll hear in anime. Each phrase has Japanese, romaji (toggle to hide), English and Cantonese notes, plus a 🔊 button using your browser's Japanese voice (`speechSynthesis`, `ja-JP`).
 - **Signs you can already read** — kanji signs whose meaning a Chinese reader can guess.
 - **Hiragana / katakana charts** — tap to reveal the sound.
-- **Flashcards** — mark “I know this” / “Still learning”; learning cards resurface more often. Add your own words to the deck.
+- **Flashcards** — mark “I know this” / “Still learning”; learning cards resurface more often.
+- **Add Word 加生字** — add your own vocabulary in its own tab; saved words join the flashcard deck and can be listed or deleted there.
 - **3 quizzes** — vocabulary, kana reading, phrase meanings, 10 questions each with feedback.
 - **Phrasebook search** across all lesson phrases.
 - **Dictionary 字典** — type romaji (eki, aka), kana （えき） or kanji （駅）, or search in Chinese/English, to get Chinese (Traditional) and English meanings with pronunciation. 195 entries in `data/dictionary.json`.
