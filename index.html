@@ -63,6 +63,14 @@
       <button class="btn" type="submit">Add to deck 加入生字卡</button>
     </form>
     <p class="muted" id="addWordStatus" role="status" aria-live="polite"></p>
+    <div class="word-transfer">
+      <h3>Export / Import 匯出／匯入</h3>
+      <p class="muted">Words added here live only in this browser. Export them to a JSON file to back them up or move them to another device, then import that file there. 匯出 JSON 檔案備份，或搬去另一部裝置再匯入。</p>
+      <button class="btn" id="btnExportWords" type="button">Export my words 匯出我嘅生字</button>
+      <button class="btn" id="btnImportWords" type="button">Import words 匯入生字</button>
+      <input id="importWordsFile" type="file" accept=".json,application/json" hidden>
+      <p class="muted" id="importStatus" role="status" aria-live="polite"></p>
+    </div>
     <div id="customWords"></div>
   </section>
   <section id="tab-quiz" class="tab">

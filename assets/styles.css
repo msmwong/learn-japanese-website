@@ -48,6 +48,9 @@ body.hide-romaji .romaji{display:none}
 .add-word{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
 .add-word input{flex:1 1 170px;min-width:0}
 #addWordStatus{min-height:1.55em;margin:.35rem 0 0}
+.word-transfer{border-top:1px dashed var(--line);margin-top:1rem;padding-top:.4rem}
+.word-transfer h3{margin:.6rem 0 .2rem}
+#importStatus{min-height:1.55em;margin:.35rem 0 0}
 .add-word input,#search,#dictSearch{padding:.55rem .8rem;border:1px solid var(--line);border-radius:10px;font-size:1rem}
 #search,#dictSearch{width:100%;margin-bottom:.8rem}
 .dict-examples{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;margin-bottom:.4rem}

@@ -8,7 +8,7 @@ A beginner Japanese learning website built for Wo, a Hong Kong Cantonese speaker
 - **Signs you can already read** — kanji signs whose meaning a Chinese reader can guess.
 - **Hiragana / katakana charts** — tap to reveal the sound.
 - **Flashcards** — mark “I know this” / “Still learning”; learning cards resurface more often.
-- **Add Word 加生字** — add your own vocabulary in its own tab; saved words join the flashcard deck and can be listed or deleted there.
+- **Add Word 加生字** — add your own vocabulary in its own tab; saved words join the flashcard deck and can be listed or deleted there. **Export my words** downloads them as `learn-japanese-my-words.json` (`{version, exportedAt, words:[{japanese, romaji, meaning}]}`) and **Import words** merges such a file back in (deduplicated by Japanese + romaji), for backup or moving between devices since `localStorage` does not sync.
 - **3 quizzes** — vocabulary, kana reading, phrase meanings, 10 questions each with feedback.
 - **Phrasebook search** across all lesson phrases.
 - **Dictionary 字典** — type romaji (eki, aka), kana （えき） or kanji （駅）, or search in Chinese/English, to get Chinese (Traditional) and English meanings with pronunciation. 195 entries in `data/dictionary.json`.

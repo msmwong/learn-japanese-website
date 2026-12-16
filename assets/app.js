@@ -109,6 +109,75 @@ function rate(v) {
   ratings[currentCard.jp] = v; store.set("card-ratings", ratings);
   touchStreak(); renderStats(); pickCard();
 }
+/* Export / import custom words as JSON, so the deck can move between
+   browsers/devices (localStorage does not sync). Export shape:
+   { version, exportedAt, words: [{ japanese, romaji, meaning }] }.
+   Import accepts that shape, a bare array, and the internal
+   { jp, romaji, en } field names. */
+const wordKey = w => String(w.jp || "").trim() + "\u0000" + String(w.romaji || "").trim().toLowerCase();
+function normalizeImportedWord(raw) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const japanese = raw.japanese ?? raw.jp;
+  const romaji = raw.romaji ?? "";
+  const meaning = raw.meaning ?? raw.en ?? raw.english;
+  if (typeof japanese !== "string" || typeof romaji !== "string" || typeof meaning !== "string") return null;
+  const word = { jp: japanese.trim(), romaji: romaji.trim(), en: meaning.trim(), yue: typeof raw.yue === "string" ? raw.yue.trim() : "" };
+  if (!word.jp || !word.en) return null;
+  return word;
+}
+function parseWordsImport(text) {
+  const data = JSON.parse(text);
+  const list = Array.isArray(data) ? data : (data && Array.isArray(data.words) ? data.words : null);
+  if (!list) throw new Error("Expected a JSON array or an object with a words array.");
+  return list;
+}
+function mergeImportedWords(existing, imported) {
+  const words = [...existing];
+  const seen = new Set(words.map(wordKey));
+  let added = 0, skipped = 0;
+  for (const raw of imported) {
+    const word = normalizeImportedWord(raw);
+    if (!word || seen.has(wordKey(word))) { skipped++; continue; }
+    seen.add(wordKey(word));
+    words.push(word);
+    added++;
+  }
+  return { words, added, skipped };
+}
+function exportWords() {
+  const payload = {
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    words: store.get("custom-words", []).map(w => ({
+      japanese: w.jp, romaji: w.romaji || "", meaning: w.en
+    }))
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "learn-japanese-my-words.json";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  $("#importStatus").textContent =
+    `Exported ${payload.words.length} word(s) to learn-japanese-my-words.json. 已匯出 ${payload.words.length} 個生字。`;
+}
+async function importWords(file) {
+  const status = $("#importStatus");
+  try {
+    const list = parseWordsImport(await file.text());
+    const { words, added, skipped } = mergeImportedWords(store.get("custom-words", []), list);
+    store.set("custom-words", words);
+    renderCustom(); pickCard();
+    status.textContent =
+      `Imported ${added} word(s), skipped ${skipped} (duplicates or invalid). 已匯入 ${added} 個，略過 ${skipped} 個。`;
+  } catch (e) {
+    status.textContent =
+      "Could not import that file — please choose a valid words JSON file exported from this site. 匯入失敗，請揀返由呢個網站匯出嘅 JSON 檔案。";
+  }
+}
 function renderCustom() {
   const words = store.get("custom-words", []);
   $("#customWords").innerHTML = words.length
@@ -288,6 +357,13 @@ async function init() {
     store.set("custom-words", words); e.target.reset(); renderCustom(); pickCard();
     $("#addWordStatus").textContent = `Added ${word.jp} to your flashcards. 已加入生字卡。`;
   });
+  $("#btnExportWords").addEventListener("click", exportWords);
+  $("#btnImportWords").addEventListener("click", () => $("#importWordsFile").click());
+  $("#importWordsFile").addEventListener("change", e => {
+    const file = e.target.files[0];
+    e.target.value = "";
+    if (file) importWords(file);
+  });
   $("#quizPicker").addEventListener("click", e => {
     const btn = e.target.closest("[data-quiz]");
     if (btn) makeQuiz(btn.dataset.quiz);
@@ -295,4 +371,7 @@ async function init() {
   $("#search").addEventListener("input", e => renderPhrasebook(e.target.value));
   $("#dictSearch").addEventListener("input", e => renderDictionary(e.target.value));
 }
-init();
+if (typeof document !== "undefined") init();
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { normalizeImportedWord, parseWordsImport, mergeImportedWords };
+}
