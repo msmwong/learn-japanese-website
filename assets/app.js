@@ -5,7 +5,9 @@ const store = {
   get(k, d) { try { return JSON.parse(localStorage.getItem("learn-japanese-" + k)) ?? d; } catch { return d; } },
   set(k, v) { localStorage.setItem("learn-japanese-" + k, JSON.stringify(v)); }
 };
-function speak(text) {
+let AUDIO = {};
+let currentAudio = null;
+function speakFallback(text) {
   if (!("speechSynthesis" in window)) { alert("Speech is not supported in this browser."); return; }
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
@@ -13,6 +15,20 @@ function speak(text) {
   const voice = speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith("ja"));
   if (voice) u.voice = voice;
   speechSynthesis.speak(u);
+}
+/* Lesson phrases, signs, vocab, kana and kana rows use pre-generated
+   recordings of the same Japanese TTS voice as the voice warm-ups.
+   data/audio.json maps exact text -> embedded base64 MP3 data URI
+   (data:audio/mpeg;base64,...), so the static site needs no separate
+   .mp3 files. Anything else — dictionary words without a recording,
+   your own added words — falls back to the browser's Japanese voice. */
+function speak(text) {
+  const src = AUDIO[text];
+  if (!src || !src.startsWith("data:audio/")) { speakFallback(text); return; }
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  if (currentAudio) { currentAudio.pause(); currentAudio.currentTime = 0; }
+  currentAudio = new Audio(src);
+  currentAudio.play().catch(() => speakFallback(text));
 }
 function touchStreak() {
   const today = new Date().toISOString().slice(0, 10);
@@ -81,6 +97,10 @@ function renderKana() {
   })).join("");
   $("#hiragana").innerHTML = build(0);
   $("#katakana").innerHTML = build(1);
+  const rows = [["あいうえお","vowels"],["かきくけこ","k"],["さしすせそ","s"],["たちつてと","t"],
+    ["なにぬねの","n"],["はひふへほ","h"],["まみむめも","m"],["やゆよ","y"],["らりるれろ","r"],["わをん","w"]];
+  $("#kanaRows").innerHTML = rows.map(([row, label]) =>
+    `<button type="button" class="btn" data-speak="${row}" aria-label="Hear the ${label} row">🔊 <span lang="ja">${row}</span></button>`).join(" ");
 }
 /* Flashcards */
 let currentCard = null, flipped = false;
@@ -293,7 +313,7 @@ function renderDictionary(query) {
   count.textContent = rows.length ? rows.length + " result(s) 搵到 " + rows.length + " 個" : "";
   box.innerHTML = rows.length ? rows.map(({ e }) => `
     <div class="dict-entry">
-      <button class="speak" data-speak="${esc(e.kana || e.japanese)}" aria-label="Listen">🔊</button>
+      <button class="speak" data-speak="${esc(AUDIO[e.japanese] ? e.japanese : (e.kana || e.japanese))}" aria-label="Listen">🔊</button>
       <div>
         <span class="jp" lang="ja">${esc(e.japanese)}</span>
         ${e.kana && e.kana !== e.japanese ? `<span class="kana-reading" lang="ja">${esc(e.kana)}</span>` : ""}
@@ -316,6 +336,9 @@ async function init() {
   try {
     DICT = (await (await fetch("data/dictionary.json")).json()).entries || [];
   } catch (e) { DICT = []; }
+  try {
+    AUDIO = await (await fetch("data/audio.json")).json();
+  } catch (e) { AUDIO = {}; }
   renderStats(); renderLessons(); renderKana(); pickCard(); renderCustom(); renderScores(); renderPhrasebook(""); renderDictionary("");
   $("#romajiToggle").addEventListener("change", e =>
     document.body.classList.toggle("hide-romaji", !e.target.checked));

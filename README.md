@@ -4,7 +4,7 @@ A beginner Japanese learning website built for Wo, a Hong Kong Cantonese speaker
 
 ## What's inside
 
-- **6 short lessons** — greetings, stations, food & konbini, anime/gashapon shopping, hotel & help, and lines you'll hear in anime. Each phrase has Japanese, romaji (toggle to hide), English and Cantonese notes, plus a 🔊 button using your browser's Japanese voice (`speechSynthesis`, `ja-JP`).
+- **6 short lessons** — greetings, stations, food & konbini, anime/gashapon shopping, hotel & help, and lines you'll hear in anime. Each phrase has Japanese, romaji (toggle to hide), English and Cantonese notes, plus a 🔊 button with pre-generated recordings of the same Japanese TTS voice as the voice warm-ups (173 recordings embedded as base64 MP3 data URIs in `data/audio.json`, so no separate audio files are needed).
 - **Signs you can already read** — kanji signs whose meaning a Chinese reader can guess.
 - **Hiragana / katakana charts** — tap to reveal the sound.
 - **Flashcards** — mark “I know this” / “Still learning”; learning cards resurface more often.
@@ -39,4 +39,4 @@ Settings → Pages → Source: **Deploy from a branch**, branch **main**, folder
 
 ## Notes
 
-Unofficial personal learning material. Pronunciation quality depends on the Japanese voice installed in your browser/device. 頑張って！
+Unofficial personal learning material. Lesson phrases, signs, vocab and kana use the pre-generated voice; dictionary words without a recording and your own added words fall back to your browser's Japanese voice. 頑張って！

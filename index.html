@@ -35,7 +35,9 @@
   </section>
   <section id="tab-kana" class="tab">
     <h2 class="section-title">五十音表 Gojūon chart</h2>
-    <p class="muted">Read across by consonant row （行） and down by vowel: a · i · u · e · o. Tap any kana to hear it. Blank cells are sounds that no longer exist (yi, ye, wi, we).</p>
+    <p class="muted">Read across by consonant row （行） and down by vowel: a · i · u · e · o. Tap any kana to hear it, or play a whole row 語音熱身：</p>
+    <p id="kanaRows"></p>
+    <p class="muted">Blank cells are sounds that no longer exist (yi, ye, wi, we).</p>
     <h3 class="section-title">平假名 ひらがな Hiragana</h3>
     <p class="muted">Used for native Japanese words and grammar.</p>
     <div class="kana-scroll"><div class="kana-grid" id="hiragana" role="grid" aria-label="Hiragana gojuon chart"></div></div>
@@ -105,7 +107,7 @@
   </section>
 </main>
 <footer>
-  <p>Snapshot of the Muse learning dashboard, updated on request. Pronunciation uses your browser's Japanese voice (speechSynthesis ja-JP) — quality varies by device. 頑張って！</p>
+  <p>Snapshot of the Muse learning dashboard, updated on request. Lesson phrases, signs, vocab and kana use pre-generated recordings of the same Japanese voice as the voice warm-ups; other words use your browser's Japanese voice (speechSynthesis ja-JP). 頑張って！</p>
 </footer>
 <script src="assets/app.js"></script>
 </body>
