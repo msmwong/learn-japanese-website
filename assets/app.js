@@ -18,9 +18,9 @@ function speakFallback(text) {
 }
 /* Lesson phrases, signs, vocab, kana and kana rows use pre-generated
    recordings of the same Japanese TTS voice as the voice warm-ups.
-   data/audio.json maps exact text -> embedded base64 MP3 data URI
+   data/audio.json (+ audio-2/3/4.json) maps exact text -> embedded base64 MP3 data URI
    (data:audio/mpeg;base64,...), so the static site needs no separate
-   .mp3 files. Anything else — dictionary words without a recording,
+   .mp3 files. Dictionary coverage is 806 of 1,227 entries. Anything else — dictionary words without a recording,
    your own added words — falls back to the browser's Japanese voice. */
 function speak(text) {
   const src = AUDIO[text];
@@ -337,7 +337,7 @@ async function init() {
     DICT = (await (await fetch("data/dictionary.json")).json()).entries || [];
   } catch (e) { DICT = []; }
   try {
-    AUDIO = await (await fetch("data/audio.json")).json();
+    AUDIO = Object.assign({}, ...(await Promise.all(["data/audio.json","data/audio-2.json","data/audio-3.json","data/audio-4.json"].map(async u => { try { return await (await fetch(u)).json(); } catch { return {}; } }))));
   } catch (e) { AUDIO = {}; }
   renderStats(); renderLessons(); renderKana(); pickCard(); renderCustom(); renderScores(); renderPhrasebook(""); renderDictionary("");
   $("#romajiToggle").addEventListener("change", e =>
